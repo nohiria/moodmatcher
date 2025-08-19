@@ -1,0 +1,119 @@
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  background: #f9f9f9;
+  margin: 0;
+}
+
+.logo {
+  max-width: 100px;
+  margin: 10px;
+}
+
+button {
+  margin: 10px;
+  padding: 12px 20px;
+  border: none;
+  background-color: #fdf7eb;
+  color: #866784;
+  font-size: 2rem;
+  font-weight: bolder;
+  cursor: pointer;
+  border-radius: 40px;
+}
+
+button:hover {
+  background-color: #efc747;
+}
+
+.question-page,
+.start-page,
+.result-page {
+  margin-top: 100px;
+}
+
+.recoleta-text {
+  font-family: 'Recoleta', sans-serif;
+  font-weight: 900;
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+}
+
+/*START PAGE*/
+.top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: rem;
+}
+
+.appTitle {
+  height: 3.5rem;
+  margin: 0;
+  padding: 0;
+  color: #fffbf8;
+}
+
+.chataVerde {
+  display: block;
+  height: 15rem;
+  padding: 1rem;
+  transform: rotate(-18deg);
+  margin: 0 auto;
+}
+
+.split-background {
+  height: 100vh;
+  background: linear-gradient(to bottom, #cdf5e4 34%, #785e84 34%);
+  color: white;
+}
+
+.content {
+  z-index: 1;
+  position: relative;
+}
+
+.startFoot {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  margin-top: 5.5rem;
+}
+
+.startButton {
+  margin: 40px 10px 5px;
+  padding: 14px 20px;
+  border: none;
+  background-color: #f15d60;
+  color: #fffbf8;
+  font-size: 1.8rem;
+  font-weight: bolder;
+  cursor: pointer;
+  border-radius: 40px;
+}
+
+.startButton:hover {
+  background-color: #efc747;
+}
+
+/**/
+.quiz-background {
+  height: 100vh;
+  background: linear-gradient(
+    to right,
+    #a7d3bc 25%,
+    /* 1er color: 0% - 20% */ #efc589 25% 50%,
+    /* 2do color: 20% - 40% */ #ef5e61 50% 75%,
+    /* 3er color: 40% - 60% */ #9b7a97 60% 100%
+  );
+}
