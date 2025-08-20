@@ -1,35 +1,64 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import questions from '../data/questions';
+import { useQuiz } from '../hooks';
+import { useQuizContext } from '../context/QuizContext';
+import { SimpleNavigation } from './ui';
+import QuestionCard from './quiz/QuestionCard';
 
-const QuestionPage = ({ onFinish }) => {
-  const [current, setCurrent] = useState(0);
-  const [selectedMoods, setSelectedMoods] = useState([]);
+const QuestionPage = () => {
   const navigate = useNavigate();
+  const { finishQuiz } = useQuizContext();
+  const { 
+    currentQuestion, 
+    currentQuestionIndex,
+    totalQuestions, 
+    currentQuestionData, 
+    selectOption,
+    goToPrevious,
+    goToNext,
+    getCurrentAnswer
+  } = useQuiz();
 
   const handleSelect = (moods) => {
-    setSelectedMoods((prev) => [...prev, ...moods]);
-
-    if (current + 1 < questions.length) {
-      setCurrent(current + 1);
-    } else {
-      onFinish(selectedMoods.concat(moods));
+    const result = selectOption(moods);
+    
+    if (result.isComplete) {
+      finishQuiz(result.finalMoods);
       navigate('/result');
     }
   };
 
-  const q = questions[current];
+  const handlePrevious = () => {
+    goToPrevious();
+  };
+
+  const handleNext = () => {
+    goToNext();
+  };
+
+  const canGoPrevious = currentQuestionIndex > 0;
+  const canGoNext = currentQuestionIndex < totalQuestions - 1;
 
   return (
     <div className="quiz-background">
-      <div className="content"></div>
-      <h2>{q.question}</h2>
-      <div className="options">
-        {q.options.map((opt, index) => (
-          <button key={index} onClick={() => handleSelect(opt.moods)}>
-            {opt.text}
-          </button>
-        ))}
+      <div className="content">
+        <QuestionCard
+          question={currentQuestionData.question}
+          options={currentQuestionData.options}
+          currentQuestion={currentQuestion}
+          totalQuestions={totalQuestions}
+          onSelect={handleSelect}
+          selectedAnswer={getCurrentAnswer()}
+        />
+        
+        <SimpleNavigation
+          currentQuestion={currentQuestion}
+          totalQuestions={totalQuestions}
+          onPrevious={handlePrevious}
+          onNext={handleNext}
+          canGoPrevious={canGoPrevious}
+          canGoNext={canGoNext}
+        />
       </div>
     </div>
   );

@@ -1,9 +1,15 @@
+* {
+  box-sizing: border-box;
+}
+
 html,
 body,
 #root {
   height: 100%;
   margin: 0;
   padding: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 body {
@@ -11,11 +17,14 @@ body {
   text-align: center;
   background: #f9f9f9;
   margin: 0;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .logo {
   max-width: 100px;
   margin: 10px;
+  object-fit: contain;
 }
 
 button {
@@ -28,16 +37,38 @@ button {
   font-weight: bolder;
   cursor: pointer;
   border-radius: 40px;
+  transition: background-color 0.3s ease;
+  box-sizing: border-box;
+  outline: none;
 }
 
 button:hover {
   background-color: #efc747;
+  outline: none;
+}
+
+button:focus {
+  outline: none;
+}
+
+button:active {
+  outline: none;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+button:disabled:hover {
+  background-color: #fdf7eb;
 }
 
 .question-page,
 .start-page,
 .result-page {
   margin-top: 100px;
+  width: 100%;
 }
 
 .recoleta-text {
@@ -45,6 +76,7 @@ button:hover {
   font-weight: 900;
   line-height: 1.6;
   letter-spacing: 0.5px;
+  text-align: center;
 }
 
 /*START PAGE*/
@@ -53,7 +85,8 @@ button:hover {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  margin-bottom: rem;
+  margin-bottom: 2rem;
+  width: 100%;
 }
 
 .appTitle {
@@ -61,6 +94,7 @@ button:hover {
   margin: 0;
   padding: 0;
   color: #fffbf8;
+  object-fit: contain;
 }
 
 .chataVerde {
@@ -69,17 +103,35 @@ button:hover {
   padding: 1rem;
   transform: rotate(-18deg);
   margin: 0 auto;
+  object-fit: contain;
 }
 
 .split-background {
-  height: 100vh;
+  min-height: 100vh;
   background: linear-gradient(to bottom, #cdf5e4 34%, #785e84 34%);
   color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .content {
   z-index: 1;
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 20px;
+  width: 100%;
+  max-width: 800px;
+  text-align: center;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }
 
 .startFoot {
@@ -88,9 +140,10 @@ button:hover {
   align-items: center;
   font-weight: bold;
   margin-top: 5.5rem;
+  width: 100%;
 }
 
-.startButton {
+.start-button {
   margin: 40px 10px 5px;
   padding: 14px 20px;
   border: none;
@@ -100,20 +153,47 @@ button:hover {
   font-weight: bolder;
   cursor: pointer;
   border-radius: 40px;
+  transition: background-color 0.3s ease;
+  box-sizing: border-box;
+  outline: none;
 }
 
-.startButton:hover {
+.start-button:hover {
   background-color: #efc747;
+  outline: none;
+}
+
+.start-button:focus {
+  outline: none;
+}
+
+.start-button:active {
+  outline: none;
+}
+
+.start-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.start-button:disabled:hover {
+  background-color: #f15d60;
 }
 
 /**/
 .quiz-background {
-  height: 100vh;
+  min-height: 100vh;
   background: linear-gradient(
     to right,
     #a7d3bc 25%,
-    /* 1er color: 0% - 20% */ #efc589 25% 50%,
-    /* 2do color: 20% - 40% */ #ef5e61 50% 75%,
-    /* 3er color: 40% - 60% */ #9b7a97 60% 100%
+    #efc589 25% 50%,
+    #ef5e61 50% 75%,
+    #9b7a97 60% 100%
   );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+  overflow-x: hidden;
 }

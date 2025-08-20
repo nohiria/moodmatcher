@@ -1,8 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import chataLogo from '../assets/chata-logo.webp';
-import appLogo from '../assets/app-logo.png';
-import chataVerde from '../assets/chata-verde.webp';
+import { Button } from './ui';
+import { Header, Footer } from './layout';
 
 const StartPage = () => {
   const navigate = useNavigate();
@@ -10,18 +9,17 @@ const StartPage = () => {
   return (
     <div className="split-background">
       <div className="content">
-        <div className="top">
-          <img src={chataVerde} alt="ChataVerde" className="chataVerde" />
-          <img src={appLogo} alt="App Logo" className="appTitle" />
-          <h1 className="appTitle recoleta-text">Descubre tu mood de hoy</h1>
-        </div>
-        <button onClick={() => navigate('/quiz')} className="startButton">
+        <Header title="Descubre tu mood de hoy" />
+        
+        <Button 
+          variant="primary" 
+          onClick={() => navigate('/quiz')}
+          className="start-button"
+        >
           QUIERO SABER
-        </button>
-        <div className="startFoot">
-          <p>BY</p>
-          <img src={chataLogo} alt="Chata Logo" className="logo" />
-        </div>
+        </Button>
+        
+        <Footer />
       </div>
     </div>
   );

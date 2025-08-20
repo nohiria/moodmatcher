@@ -1,0 +1,6 @@
+<svg width="400" height="300" viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="400" height="300" fill="#ff4444"/>
+  <circle cx="200" cy="150" r="80" fill="#ff6666"/>
+  <text x="200" y="160" text-anchor="middle" fill="white" font-family="Arial" font-size="24" font-weight="bold">ROJO</text>
+  <text x="200" y="185" text-anchor="middle" fill="white" font-family="Arial" font-size="14">Energía sin filtro</text>
+</svg>
